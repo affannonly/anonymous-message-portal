@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Setup</title>
+  <style>
+    body { font-family: Arial; background: #f5f4ef; padding: 24px; }
+    main { max-width: 400px; margin: 40px auto; background: white; padding: 24px; border-radius: 14px; }
+    input, button { box-sizing: border-box; width: 100%; padding: 13px; margin: 8px 0; }
+    button { background: #252720; color: white; border: 0; border-radius: 8px; }
+    #result { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <h2>Buat Admin Pertama</h2>
+  <form id="setup">
+    <input id="token" type="password" placeholder="Setup Token" required>
+    <input id="username" value="AFFAN" placeholder="Username" required>
+    <input id="name" value="AFFAN" placeholder="Nama" required>
+    <input id="password" type="password" placeholder="Password baru" required>
+    <button type="submit">Buat Akun Admin</button>
+  </form>
+  <p id="result"></p>
+</main>
+<script>
+document.getElementById("setup").addEventListener("submit", async e => {
+  e.preventDefault();
+  const result = document.getElementById("result");
+  result.textContent = "Memproses...";
+  try {
+    const response = await fetch("/api/setup/admin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        setupToken: document.getElementById("token").value,
+        username: document.getElementById("username").value,
+        name: document.getElementById("name").value,
+        password: document.getElementById("password").value
+      })
+    });
+    const data = await response.json();
+    result.textContent = response.ok ? "Admin berhasil dibuat!" : "Gagal: " + (data.error || "Terjadi kesalahan");
+  } catch {
+    result.textContent = "Tidak dapat terhubung ke server.";
+  }
+});
+</script>
+</body>
+</html>
+
+HTML
