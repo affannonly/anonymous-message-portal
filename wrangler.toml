@@ -17,3 +17,5 @@ migrations_dir = "migrations"
 APP_NAME = "Anonymous Message Portal"
 # Set TURNSTILE_SITE_KEY here only if Turnstile is enabled.
 TURNSTILE_SITE_KEY = ""
+[observability]
+enabled = true
