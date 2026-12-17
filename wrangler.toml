@@ -1,0 +1,19 @@
+name = "anonymous-message-portal"
+main = "src/index.js"
+compatibility_date = "2026-12-17"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "anonymous-portal"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+APP_NAME = "Anonymous Message Portal"
+# Set TURNSTILE_SITE_KEY here only if Turnstile is enabled.
+TURNSTILE_SITE_KEY = ""

@@ -1,0 +1,18 @@
+{
+  "name": "anonymous-message-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply anonymous-portal --local",
+    "db:remote": "wrangler d1 migrations apply anonymous-portal --remote",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20261217.0",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.50.0"
+  }
+}

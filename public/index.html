@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2"><meta name="description" content="A thoughtful place to send anonymous messages.">
+  <title>Letters — Anonymous Message Portal</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#home"><span class="brand-mark">L</span><span>letters<span class="brand-dot">.</span></span></a>
+    <nav><a href="#send">Send a message</a><a href="#access">Inbox access</a><button class="text-button" id="adminOpen">Admin</button></nav>
+  </header>
+  <main>
+    <section id="home" class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE SPACE FOR WORDS</div>
+      <h1>Some things are<br><em>better left unsaid?</em></h1>
+      <p class="hero-copy">Actually, maybe they just need the right place to be said. Leave a thoughtful note for someone — without attaching your name to it.</p>
+      <div class="hero-actions"><a class="button primary" href="#send">Write a message <span>↗</span></a><a class="quiet-link" href="#access">I’m here to read a message</a></div>
+      <div class="hero-note"><span class="note-icon">✳</span><span>Your message is delivered only after it has been reviewed.</span></div>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="paper paper-back"></div><div class="paper paper-front"><span>for you,</span><strong>a few words<br>from someone.</strong><i>with care, always</i></div><div class="orbit"></div></div>
+    </section>
+    <section id="send" class="section send-section">
+      <div class="section-intro"><div class="eyebrow">01 / SEND A NOTE</div><h2>Leave a little<br><em>something.</em></h2><p>Choose who it’s for, tell us who you are, then write what’s on your mind.</p></div>
+      <form id="sendForm" class="panel form-panel">
+        <label>Who is this message for?<select name="recipientId" id="recipientSelect" required><option value="">Loading recipients…</option></select></label>
+        <label>Your name<input name="senderName" maxlength="100" placeholder="What should the admin call you?" required></label>
+        <label>Which group are you from?<select name="category" required><option value="">Choose your category</option><option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option><option>Mahasiswa</option><option>Alumni</option><option>Magang</option><option>Staf/Pengurus</option></select></label>
+        <label>Your message<textarea name="content" rows="6" maxlength="5000" placeholder="Take your time. Write from the heart…" required></textarea><span class="field-hint">Up to 5,000 characters.</span></label>
+        <button class="button primary full" type="submit">Send your message <span>↗</span></button>
+        <p class="privacy-note">Your identity is visible to the administrator for moderation, but never to the recipient.</p>
+        <div id="sendFeedback" class="feedback" role="status"></div>
+      </form>
+    </section>
+    <section id="access" class="section access-section">
+      <div class="section-intro"><div class="eyebrow">02 / YOUR INBOX</div><h2>Something might<br>be <em>waiting.</em></h2><p>Sign in with the access details provided to you to read messages addressed to you.</p></div>
+      <form id="loginForm" class="panel form-panel compact">
+        <div class="panel-symbol">✳</div><h3>Welcome back.</h3><p class="muted">Your private inbox is just for you.</p>
+        <label>Username<input name="username" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button dark full" type="submit">Open my inbox <span>↗</span></button><div id="loginFeedback" class="feedback" role="status"></div>
+      </form>
+    </section>
+    <section id="inboxView" class="section hidden">
+      <div class="inbox-head"><div><div class="eyebrow">YOUR PRIVATE SPACE</div><h2 id="welcomeName">Your inbox</h2></div><button class="button outline" id="logoutBtn">Sign out</button></div>
+      <div id="inboxList" class="inbox-list"></div>
+    </section>
+    <section id="adminView" class="admin-view hidden">
+      <div class="admin-top"><div><div class="eyebrow">CONTROL ROOM</div><h2>Administrator</h2></div><button class="button outline" id="adminLogout">Sign out</button></div>
+      <div class="admin-tabs"><button class="active" data-tab="pending">Pending</button><button data-tab="released">Released</button><button data-tab="trash">Trash</button><button data-tab="recipients">Recipients</button><button data-tab="logs">Activity</button></div>
+      <div id="adminSummary" class="stats"></div>
+      <div class="admin-toolbar"><input id="adminSearch" placeholder="Search sender, message, recipient…"><select id="categoryFilter"><option value="">All categories</option><option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option><option>Mahasiswa</option><option>Alumni</option><option>Magang</option><option>Staf/Pengurus</option></select><button id="releaseAll" class="button primary">Release All Messages</button></div>
+      <div id="adminContent"></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">L</span><span>letters<span class="brand-dot">.</span></span></a><span>Words have a way of finding their place.</span></footer>
+  <dialog id="adminDialog"><form id="adminLoginForm" class="dialog-card"><button type="button" class="dialog-close" id="closeAdmin">×</button><div class="eyebrow">RESTRICTED ACCESS</div><h2>Admin sign in</h2><label>Username<input name="username" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="button dark full">Continue</button><div id="adminFeedback" class="feedback"></div></form></dialog>
+  <dialog id="messageDialog"><div class="dialog-card"><button class="dialog-close" id="closeMessage">×</button><div class="eyebrow">MESSAGE DETAILS</div><div id="messageDetails"></div></div></dialog>
+  <script src="/app.js" defer></script>
+</body></html>
