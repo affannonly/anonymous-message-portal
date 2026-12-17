@@ -9,8 +9,8 @@ not_found_handling = "single-page-application"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "anonymous-portal"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_name = "anonymous-message-db"
+database_id = "dcbc80d7-adc9-4ec7-9156-a1302f781843"
 migrations_dir = "migrations"
 
 [vars]
